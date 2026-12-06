@@ -65,6 +65,7 @@ void* messageListener(void *arg) {
 	struct message m;
 	while(read(fd, &m, sizeof(struct message)) > 0){
 		printf("Incoming message from %s: %s\n" , m.source, m.msg);
+		fflush(stdout);
 	}
 
 	close(dummy_fd);
