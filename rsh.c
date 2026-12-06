@@ -35,7 +35,7 @@ void sendmsg (char *user, char *target, char *msg) {
 	strcpy(m.target, target);
 	strcpy(m.msg, msg);
 
-	int server_fd = open("serverFIFP" , O_WRONLY);
+	int server_fd = open("serverFIFO" , O_WRONLY);
 
 	if(server_fd == -1){
 		perror("ERROR: Could not connect to serverFIFO");
@@ -141,12 +141,12 @@ int main(int argc, char **argv) {
 		// if no message is specified, you should print the followingA
  		// printf("sendmsg: you have to enter a message\n");
 
-		char *target = strtok(NULL, " ");
+		char *target = strtok(NULL, "");
 		if(target == NULL){
 			printf("sendmsg: you have to specify target user\n");
 			continue;
 		}
-		char *msg = strtok(NULL," ");
+		char *msg = strtok(NULL,"");
 		if(msg == NULL|| strlen(msg)==0){
 			printf("sendmsg: you have to enter a message\n");
 			continue;
